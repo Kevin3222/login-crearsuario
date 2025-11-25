@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body { background: #f2f2f2; font-family: Arial, sans-serif; }
+        header { background: #363636; padding: 20px; text-align: center; color: white; }
+        .contenedor { width: 400px; background: white; margin: 40px auto; padding: 25px; border-radius: 10px; box-shadow: 0 0 10px #aaa; }
+        h2 { text-align: center; margin-bottom: 20px; }
+        form { display: flex; flex-direction: column; gap: 10px; }
+        input { padding: 10px; border-radius: 5px; border: 1px solid #999; }
+        button { padding: 12px; background: #363636; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #505050; }
+        .alert { padding: 10px; margin-bottom: 10px; border-radius: 5px; }
+        .alert.exito { background-color: #4CAF50; color: white; }
+        .alert.error { background-color: #f44336; color: white; }
+        a { text-decoration: none; color: #363636; text-align: center; display: block; margin-top: 10px; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Licorería — Login</h1>
+</header>
+<div class="contenedor">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, msg in messages %}
+                <div class="alert {{ category }}">{{ msg }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <h2>Iniciar sesión</h2>
+    <form method="POST">
+        <input type="email" name="correo" placeholder="Correo" required>
+        <input type="password" name="password" placeholder="Contraseña" required>
+        <button type="submit">Ingresar</button>
+    </form>
+
+    <a href="{{ url_for('registrar') }}">Crear usuario</a>
+</div>
+</body>
+</html>
